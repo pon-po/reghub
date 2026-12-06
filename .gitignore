@@ -25,6 +25,9 @@ proxy_health.db-wal
 # Secrets and local overrides.
 .env
 .env.local
+.env.*.backup
+bank.jsonl
+batch_report.json
 backend/config.local.toml
 backend/tasks.db
 backend/tasks.db-wal
