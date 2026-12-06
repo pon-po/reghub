@@ -1,0 +1,88 @@
+# reghub backend defaults.
+# User overrides live in config.local.toml (gitignored).  Secrets live in .env.
+
+[general]
+default_password = ""
+default_language = "ru"
+theme = "dark"
+style = "strict"
+accent = "indigo"
+onboarded = false
+
+[telegram]
+bot_token = ""                # .env: TG_BOT_TOKEN
+owner_id = ""                 # .env: TG_OWNER_ID
+group_chat_id = ""            # .env: TG_GROUP_CHAT_ID
+enabled = true
+
+[temp_mail]
+provider = "dropmail"
+base_url = "https://dropmail.me"
+api_key = ""                  # .env: DROPMAIL_TOKEN
+poll_interval_sec = 5
+poll_timeout_sec = 300
+
+[proxies]
+# Единый пул (таблица `proxies`). Плагины-источники лежат в
+# backend/app/services/proxy_sources/: новый файл с ProxySource подхватывается
+# планировщиком автоматически.
+enabled = true
+sources = ["proxmint", "proxar", "static:valid_socks5.txt"]
+file = "valid_socks5.txt"            # путь по умолчанию для static
+check_url = "https://api.ipify.org?format=json"
+check_timeout_sec = 8
+scrape_interval_minutes = 30
+validate_interval_hours = 1
+dead_ttl_days = 7
+min_pool_size = 10
+fail_threshold = 3
+rotation_strategy = "least_failures" # random | lru | least_failures
+lease_ttl_sec = 300
+vendor = ""                          # "webshare" / "brightdata" / ""
+scrape_limit = 200
+
+[providers.tokenharbor]
+base_url = "https://tokenharbor.ai/v1"
+enabled = true
+account_password = ""
+timezone = "Europe/Berlin"
+
+# reform-autoreg wrappers (reghub/providers/reform_*.py).  The scripts live in
+# autoregs/ (SOURCE.md lists repos and commits); secrets they need (IMAP,
+# 2captcha, browser opt-in) come from .env, never from this file.
+[providers.reform_jev]
+base_url = "https://jev-ai.pro/api/v1"
+model = "jev-latest"
+enabled = true
+timezone = ""
+
+[providers.reform_ur]
+base_url = "https://api.unrestricted.sh/v1"
+model = "qwen3.8-27b-uncensored"
+enabled = true
+timezone = ""
+
+[providers.reform_klio]
+base_url = "https://api.klio.tech/v1"
+model = "deepseek/deepseek-v4.1-flash-1017"
+enabled = true
+timezone = ""
+
+# Shape of the three files a run writes.  Empty = the provider default.
+# Fields: {n} {api_key} {email} {password} {provider} {proxy} {created_at}
+#   row_format            output.txt              default "{n}|{api_key}"
+#   provider_row_format   output_providers.txt    default "{provider}|{n}|{api_key}"
+#   credentials_format    credentials.txt         default "{provider}|{n}|{email}|{password}"
+# The last two must keep {provider} and {n}: those join a row back to its login.
+[output]
+row_format = ""
+provider_row_format = ""
+credentials_format = ""
+
+[security]
+# /docs и /openapi.json выключены по умолчанию: они описывают
+# весь API и панели не нужны. Включить для локальной отладки.
+expose_docs = false
+
+[dashboard]
+hidden_widgets = []

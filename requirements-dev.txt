@@ -1,0 +1,10 @@
+# language: text, file: requirements-dev.txt
+# Developer-only dependencies. The registrar and the API never import these.
+-r backend/requirements.txt
+
+pytest>=8.0
+httpx>=0.27
+
+# Drives the real Chrome behind tools/turnstile (the vendored Turnstile solver
+# service). The registrar itself reaches it over HTTP and never imports this.
+nodriver>=0.38

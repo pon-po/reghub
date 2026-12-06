@@ -1,0 +1,56 @@
+# Runtime artefacts, not source.
+*.lock
+output.txt
+output.txt.bak
+output_counter.txt
+output.txt.legacy
+output_providers.txt
+output_providers.counter
+credentials.txt
+credentials.txt.legacy
+pending.txt
+used_proxies.txt
+good_proxies.txt
+valid_socks5.txt
+pool_run.txt
+tg_delivery.json
+*.log
+logs/
+
+# Persistent runtime state (proxy health clock).
+proxy_health.db
+proxy_health.db-shm
+proxy_health.db-wal
+
+# Secrets and local overrides.
+.env
+.env.local
+backend/config.local.toml
+backend/tasks.db
+backend/tasks.db-wal
+backend/tasks.db-shm
+backend/logs/
+backend/proxy_state.json
+backend/account_state.json
+backend/tg_delivery.json
+# One-shot import of the retired proxy files; a build artefact, not source.
+backend/proxies.legacy.json
+backend/proxar/
+screenshots/*.tmp
+
+# Tooling scratch.
+.playwright-mcp/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+frontend/.tsbuild/
+frontend/*.tsbuildinfo
+# Working notes; internal, not part of the repo.
+WORK.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+proxies_cdn.txt
+backend/config.local.toml.bak

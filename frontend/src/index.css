@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 6% 97%;
+    --foreground: 240 10% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+    --panel: 240 5% 95%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 92%;
+    --secondary-foreground: 240 10% 12%;
+    --muted: 240 5% 93%;
+    --muted-foreground: 240 4% 40%;
+    --accent: 239 84% 96%;
+    --accent-foreground: 239 60% 35%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 60% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 90% 44%;
+    --warning-foreground: 0 0% 100%;
+    --border: 240 6% 88%;
+    --input: 240 6% 88%;
+    --ring: 239 84% 67%;
+    --radius: 0.6rem;
+  }
+
+  .dark {
+    --background: 240 8% 6%;
+    --foreground: 240 5% 94%;
+    --card: 240 7% 9%;
+    --card-foreground: 240 5% 94%;
+    --popover: 240 7% 9%;
+    --popover-foreground: 240 5% 94%;
+    --panel: 240 7% 11%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 240 10% 6%;
+    --secondary: 240 6% 14%;
+    --secondary-foreground: 240 5% 90%;
+    --muted: 240 6% 14%;
+    --muted-foreground: 240 5% 58%;
+    --accent: 239 40% 16%;
+    --accent-foreground: 239 80% 82%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 48%;
+    --success-foreground: 240 10% 6%;
+    --warning: 38 92% 58%;
+    --warning-foreground: 240 10% 6%;
+    --border: 240 6% 16%;
+    --input: 240 6% 18%;
+    --ring: 239 84% 67%;
+  }
+
+  /* Style: warm widens radii and softens the surface contrast. */
+  html[data-style="warm"] {
+    --radius: 1rem;
+  }
+  html[data-style="warm"] .dark,
+  html[data-style="warm"].dark {
+    --card: 240 7% 10%;
+    --panel: 240 8% 12%;
+    --border: 240 6% 18%;
+  }
+
+  /* Accents */
+  html[data-accent="violet"] {
+    --primary: 262 83% 68%;
+    --ring: 262 83% 68%;
+    --accent: 262 40% 16%;
+    --accent-foreground: 262 80% 84%;
+  }
+  html[data-accent="cyan"] {
+    --primary: 189 94% 55%;
+    --ring: 189 94% 55%;
+    --accent: 189 40% 14%;
+    --accent-foreground: 189 80% 80%;
+  }
+  html[data-accent="emerald"] {
+    --primary: 160 84% 52%;
+    --ring: 160 84% 52%;
+    --accent: 160 40% 13%;
+    --accent-foreground: 160 80% 80%;
+  }
+  html[data-accent="amber"] {
+    --primary: 38 95% 60%;
+    --ring: 38 95% 60%;
+    --accent: 38 40% 15%;
+    --accent-foreground: 38 90% 82%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .grid-lines {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .noise {
+    background-image: radial-gradient(
+      hsl(var(--primary) / 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+  }
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-background focus-visible:ring-2 focus-visible:ring-ring;
+  }
+}
+
+html[data-style="strict"] .warm-only {
+  display: none;
+}
+html[data-style="warm"] .strict-only {
+  display: none;
+}
+@layer components {
+  /* Landing 3D network. touch-action: pan-y keeps vertical page scroll on
+     phones while horizontal drags reach the canvas (landing pointer code). */
+  .node-network canvas {
+    cursor: grab;
+    touch-action: pan-y;
+    display: block;
+  }
+  .node-network canvas:active {
+    cursor: grabbing;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "imap_host": "imap.gmail.com",
+  "imap_user": "yourmail@gmail.com",
+  "imap_pass": "your-16-char-app-password",
+  "email_mode": "alias",
+  "email_domain": "",
+  "proxies_file": ""
+}

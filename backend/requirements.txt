@@ -1,0 +1,7 @@
+fastapi>=0.115
+bcrypt>=4.1
+PyJWT>=2.8,<3
+uvicorn[standard]>=0.30
+pydantic>=2.8
+pydantic-settings>=2.4
+-r ../requirements.txt

@@ -1,0 +1,9 @@
+requests[socks]>=2.31
+# Optional proxy source backends.  Each plugin degrades to `available() ==
+# False` when its package is missing, so these are convenience pins.
+proxmint>=0.1.1
+proxar>=0.7.0
+proxyproviders>=0.3.0
+# Selenium is NOT used by the registrar. It is only needed to read or run
+# reghub/legacy_selenium.py, the archived Chrome chain.
+# selenium>=4.20
